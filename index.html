@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050505" />
+  <title>Музыкальная визуальная атмосфера</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="loading-screen" id="loader" aria-label="Загрузка визуальной атмосферы">
+    <div class="loader-mark"><i></i><i></i><i></i></div>
+    <p>НАСТРАИВАЕМ ЧАСТОТУ</p>
+  </div>
+
+  <canvas id="visualizer" aria-hidden="true"></canvas>
+  <div class="cursor-light" id="cursorLight" aria-hidden="true"></div>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <nav class="topbar fade-in">
+      <a class="brand" href="#top" aria-label="На главную страницу"><span></span>MVE<em>®</em></a>
+      <div class="topbar-status"><b></b><span id="statusText">ЖДЁМ СИГНАЛ</span></div>
+      <button class="mode-button" id="modeButton" type="button"><span>РЕЖИМ</span><strong id="modeName">ОРБИТА</strong></button>
+    </nav>
+
+    <section class="hero" id="top">
+      <p class="eyebrow fade-in">01 — АУДИОРЕАКТИВНЫЙ ХОЛСТ</p>
+      <h1 class="fade-in">Музыка<br /><span>в свете</span> и движении<span class="period">.</span></h1>
+      <p class="tagline fade-in">Твоя музыка. Твоя атмосфера.</p>
+      <div class="hero-actions fade-in">
+        <label class="upload-button" for="audioFile"><span class="upload-icon">↗</span> Загрузить музыку</label>
+        <input id="audioFile" type="file" accept="audio/mpeg,audio/mp3,audio/wav,audio/ogg,audio/*" />
+        <p id="trackName">Загрузите трек — и погрузитесь в звук</p>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Анализ музыки в реальном времени">
+      <article class="glass-card metric-card" data-metric="visual">
+        <div class="card-top"><span>01</span><span>В ЭФИРЕ</span></div>
+        <p>Визуал</p><strong id="visualValue">00</strong><small>ПЛОТНОСТЬ FFT</small>
+        <div class="mini-line"><i id="visualLine"></i></div>
+      </article>
+      <article class="glass-card metric-card" data-metric="bass">
+        <div class="card-top"><span>02</span><span>НИЗКИЕ</span></div>
+        <p>Бас</p><strong id="bassValue">00</strong><small>ПУЛЬС ЧАСТОТЫ</small>
+        <div class="mini-line"><i id="bassLine"></i></div>
+      </article>
+      <article class="glass-card metric-card" data-metric="energy">
+        <div class="card-top"><span>03</span><span>СЕЙЧАС</span></div>
+        <p>Энергия</p><strong id="energyValue">00</strong><small>УРОВЕНЬ ЗВУКА</small>
+        <div class="mini-line"><i id="energyLine"></i></div>
+      </article>
+    </section>
+
+    <section class="player glass-card" aria-label="Аудиоплеер">
+      <div class="player-track"><span class="track-kicker">СЕЙЧАС ЗВУЧИТ</span><strong id="playerTitle">Выберите аудиофайл</strong></div>
+      <button class="play-button" id="playButton" type="button" aria-label="Включить музыку" disabled><span></span></button>
+      <div class="timeline-wrap">
+        <input id="progress" class="range progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Прогресс трека" />
+        <div class="time"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+      </div>
+      <div class="volume-wrap"><span>ГРОМКОСТЬ</span><input id="volume" class="range volume" type="range" min="0" max="1" value="0.8" step="0.01" aria-label="Громкость" /></div>
+    </section>
+    <footer class="watermark">
+      <a href="https://valxyng.github.io/portfolio/" target="_blank" rel="noopener noreferrer">danila studio <span>↗</span></a>
+    </footer>
+  </main>
+  <audio id="audio" preload="metadata"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
